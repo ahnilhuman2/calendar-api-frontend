@@ -1,0 +1,241 @@
+/* ── Header row (3-column: close / title / action) ── */
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color var(--transition-fast);
+}
+
+.closeButton:hover {
+  background-color: #f3f4f6;
+}
+
+.headerTitle {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.headerAction {
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.headerAction:hover {
+  opacity: 0.75;
+}
+
+.headerAction:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Title input (Notion-style) ── */
+.titleInput {
+  width: 100%;
+  padding: var(--space-4) 0 var(--space-2);
+  border: none;
+  outline: none;
+  font-size: 26px;
+  font-weight: 700;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.titleInput::placeholder {
+  color: #d1d5db;
+}
+
+/* ── Datetime section ── */
+.datetimeSection {
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.datetimeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+
+.datetimeRow + .datetimeRow {
+  border-top: 1px solid var(--color-border);
+}
+
+.datetimeLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.datetimeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 16px;
+}
+
+.datetimeInput {
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: #e5e7eb40;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  outline: none;
+  cursor: pointer;
+}
+
+.datetimeInput:focus {
+  background-color: #e5e7eb80;
+}
+
+/* ── Description ── */
+.descriptionSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.descriptionLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+.descriptionInput {
+  width: 100%;
+  min-height: 80px;
+  padding: var(--space-2);
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-size: 14px;
+  font-family: var(--font-family);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.descriptionInput::placeholder {
+  color: #d1d5db;
+}
+
+/* ── Form body spacing ── */
+.formBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+/* ── Footer buttons ── */
+.cancelButton {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: #f3f4f6;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.cancelButton:hover {
+  background-color: #e5e7eb;
+}
+
+.submitButton {
+  flex: 2;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  transition: opacity var(--transition-fast);
+}
+
+.submitButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.deleteButton {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: #fef2f2;
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.deleteButton:hover:not(:disabled) {
+  background-color: #fee2e2;
+}
+
+.deleteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Error message ── */
+.errorMessage {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: #fef2f2;
+  color: var(--color-danger);
+  font-size: 13px;
+}
