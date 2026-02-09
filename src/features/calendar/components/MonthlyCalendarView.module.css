@@ -1,0 +1,169 @@
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+}
+
+.monthLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navButtons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 20px;
+  transition: background-color var(--transition-fast);
+}
+
+.navButton:hover {
+  background-color: #f3f4f6;
+}
+
+/* ── Weekday Labels ── */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: var(--space-2) var(--space-1) var(--space-1);
+  text-align: center;
+}
+
+.weekdayLabel {
+  font-size: 10px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+/* ── Cell ── */
+.cell {
+  aspect-ratio: 1 / 1.1;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.cell:hover {
+  background-color: #f9fafb;
+}
+
+.otherMonth {
+  color: #d1d5db;
+  background-color: #fafafa;
+}
+
+.otherMonth:hover {
+  background-color: #f3f4f6;
+}
+
+/* ── Date Number ── */
+.dateNumber {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.todayBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ── Event Tags ── */
+.eventList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.eventTag {
+  padding: 1px 4px;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* ── Status States ── */
+.statusContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.errorText {
+  color: var(--color-danger);
+}
+
+/* ── Empty State ── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-8) var(--space-4);
+}
+
+.emptyIcon {
+  font-size: 32px;
+  margin-bottom: var(--space-2);
+}
+
+.emptyTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.emptyDescription {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
