@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Creation Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<!-- Background: Dimmed Monthly Calendar -->
+<div class="relative h-screen w-full p-4 pointer-events-none opacity-40 select-none overflow-hidden">
+<div class="flex items-center justify-between mb-8 px-2 pt-4">
+<h1 class="text-2xl font-bold">October 2023</h1>
+<div class="flex gap-4">
+<span class="material-symbols-outlined">search</span>
+<span class="material-symbols-outlined">add</span>
+</div>
+</div>
+<div class="calendar-grid text-center mb-4">
+<div class="text-xs font-semibold text-slate-400">SUN</div>
+<div class="text-xs font-semibold text-slate-400">MON</div>
+<div class="text-xs font-semibold text-slate-400">TUE</div>
+<div class="text-xs font-semibold text-slate-400">WED</div>
+<div class="text-xs font-semibold text-slate-400">THU</div>
+<div class="text-xs font-semibold text-slate-400">FRI</div>
+<div class="text-xs font-semibold text-slate-400">SAT</div>
+</div>
+<div class="calendar-grid gap-y-8">
+<!-- Simplified Calendar View -->
+<div class="text-sm py-2">24</div><div class="text-sm py-2">25</div><div class="text-sm py-2">26</div><div class="text-sm py-2">27</div><div class="text-sm py-2">28</div><div class="text-sm py-2">29</div><div class="text-sm py-2">30</div>
+<div class="text-sm py-2">1</div><div class="text-sm py-2">2</div><div class="text-sm py-2">3</div><div class="text-sm py-2">4</div><div class="text-sm py-2">5</div><div class="text-sm py-2">6</div><div class="text-sm py-2">7</div>
+<div class="text-sm py-2">8</div><div class="text-sm py-2">9</div><div class="text-sm py-2 font-bold bg-primary text-white rounded-full flex items-center justify-center w-8 h-8 mx-auto">10</div><div class="text-sm py-2">11</div><div class="text-sm py-2">12</div><div class="text-sm py-2">13</div><div class="text-sm py-2">14</div>
+<div class="text-sm py-2">15</div><div class="text-sm py-2">16</div><div class="text-sm py-2">17</div><div class="text-sm py-2">18</div><div class="text-sm py-2">19</div><div class="text-sm py-2">20</div><div class="text-sm py-2">21</div>
+<div class="text-sm py-2">22</div><div class="text-sm py-2">23</div><div class="text-sm py-2">24</div><div class="text-sm py-2">25</div><div class="text-sm py-2">26</div><div class="text-sm py-2">27</div><div class="text-sm py-2">28</div>
+</div>
+</div>
+<!-- Modal Overlay Backdrop -->
+<div class="fixed inset-0 bg-black/30 dark:bg-black/60 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+<!-- Modal Content (BottomSheet style on mobile, centered modal on desktop) -->
+<div class="w-full max-w-lg bg-white dark:bg-[#1c2a38] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+<!-- Handle (BottomSheetHandle style) -->
+<div class="flex h-6 w-full items-center justify-center shrink-0">
+<div class="h-1.5 w-10 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+</div>
+<!-- Header -->
+<div class="flex items-center justify-between px-6 py-2">
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h2 class="text-lg font-bold tracking-tight">New Event</h2>
+<button class="text-primary font-bold text-base hover:opacity-80 transition-opacity">
+                    Create
+                </button>
+</div>
+<!-- Scrollable Body -->
+<div class="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+<!-- Notion-style Title Input -->
+<div class="mt-2">
+<input autofocus="" class="w-full text-3xl font-bold border-none focus:ring-0 p-0 placeholder:text-slate-300 dark:placeholder:text-slate-600 bg-transparent text-slate-900 dark:text-white" placeholder="Event Title" type="text"/>
+</div>
+<!-- Date and Time Grid -->
+<div class="space-y-1 bg-slate-50 dark:bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800">
+<!-- Starts -->
+<div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+</div>
+<span class="text-base font-medium">Starts</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-slate-200/50 dark:bg-slate-700 rounded-lg text-sm font-medium">Oct 24, 2023</button>
+<button class="px-3 py-1.5 bg-slate-200/50 dark:bg-slate-700 rounded-lg text-sm font-medium">10:00 AM</button>
+</div>
+</div>
+<!-- Ends -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+</div>
+<span class="text-base font-medium">Ends</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-slate-200/50 dark:bg-slate-700 rounded-lg text-sm font-medium">Oct 24, 2023</button>
+<button class="px-3 py-1.5 bg-slate-200/50 dark:bg-slate-700 rounded-lg text-sm font-medium">11:00 AM</button>
+</div>
+</div>
+</div>
+<!-- Options -->
+<div class="space-y-4">
+<!-- Location -->
+<div class="flex items-center gap-3 px-1">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500" data-icon="location_on">location_on</span>
+<input class="flex-1 border-none focus:ring-0 p-0 text-base bg-transparent placeholder:text-slate-400" placeholder="Add location" type="text"/>
+</div>
+<!-- Notification -->
+<div class="flex items-center gap-3 px-1">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500" data-icon="notifications">notifications</span>
+<div class="flex-1 flex justify-between items-center">
+<span class="text-base text-slate-600 dark:text-slate-400">Alert</span>
+<span class="text-sm text-slate-400">30 min before</span>
+</div>
+</div>
+<!-- Divider -->
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Notion-style Notes Area -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined" data-icon="notes">notes</span>
+<span class="text-sm font-semibold uppercase tracking-wider">Notes</span>
+</div>
+<textarea class="w-full bg-transparent border-none focus:ring-0 p-1 text-base resize-none placeholder:text-slate-400 dark:placeholder:text-slate-600" placeholder="Type a note or / for commands..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<!-- Footer Actions (Sticky) -->
+<div class="p-6 pt-2 pb-8 sm:pb-6 flex gap-3 bg-white/80 dark:bg-[#1c2a38]/80 ios-blur shrink-0 border-t border-slate-100 dark:border-slate-800">
+<button class="flex-1 py-3.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    Cancel
+                </button>
+<button class="flex-[2] py-3.5 px-4 rounded-xl bg-primary text-white font-semibold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+                    Add Event
+                </button>
+</div>
+</div>
+</div>
+</body></html>

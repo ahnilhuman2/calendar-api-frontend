@@ -1,73 +1,75 @@
-# React + TypeScript + Vite
+# Calendar API Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite 기반의 캘린더 웹 애플리케이션.
 
-Currently, two official plugins are available:
+## 기술 스택
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19
+- TypeScript
+- Vite
+- Axios
+- TanStack React Query
 
-## React Compiler
+## 시작하기
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 사전 요구사항
 
-## Expanding the ESLint configuration
+- Node.js 18+
+- npm 또는 yarn
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 설치
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 환경 변수
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+`.env` 파일에 API 서버 주소를 설정한다.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_API_BASE_URL=http://localhost:8080
+```
+
+### 개발 서버 실행
+
+```bash
+npm run dev
+```
+
+### 프로덕션 빌드
+
+```bash
+npm run build
+npm run preview
+```
+
+## 프로젝트 구조
+
+```
+src/
+├─ app/                  # 앱 전역 설정
+│   ├─ App.tsx
+│   └─ providers/        # React Query Provider
+├─ features/
+│   └─ calendar/         # 캘린더 기능 모듈
+│       ├─ api/          # API 호출
+│       ├─ components/   # UI 컴포넌트
+│       ├─ hooks/        # 비즈니스 로직 훅
+│       ├─ pages/        # 페이지 컴포넌트
+│       └─ types/        # 타입 정의
+├─ shared/
+│   ├─ api/              # Axios 클라이언트
+│   ├─ ui/               # 공통 UI (Button, Input, Modal, Layout)
+│   └─ utils/            # 유틸 함수
+├─ index.css             # 글로벌 스타일 및 CSS 변수
+└─ main.tsx              # 엔트리 포인트
+```
+
+## 주요 기능
+
+- 월간 캘린더 그리드 뷰
+- 월 단위 네비게이션 (이전/다음 달)
+- 날짜 셀 내 이벤트 태그 표시
+- 이벤트 생성/수정/삭제 (모달)
+- 로딩, 에러, 빈 상태 UI

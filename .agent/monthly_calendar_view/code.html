@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Monthly Calendar View</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border-top: 1px solid #e5e7eb;
+            border-left: 1px solid #e5e7eb;
+        }
+        .calendar-cell {
+            aspect-ratio: 1 / 1.1;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .dark .calendar-grid, 
+        .dark .calendar-cell {
+            border-color: #2d3748;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<!-- Status Bar Spacer (iOS feel) -->
+<div class="h-12 w-full bg-white dark:bg-background-dark"></div>
+<!-- Main Container -->
+<div class="relative flex flex-col min-h-screen max-w-md mx-auto bg-white dark:bg-background-dark shadow-xl overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 py-4 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-1">
+<h1 class="text-xl font-bold tracking-tight">September 2024</h1>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">chevron_left</span>
+</button>
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">chevron_right</span>
+</button>
+</div>
+</header>
+<!-- Weekday Labels -->
+<div class="grid grid-cols-7 px-1 pt-2 pb-1 text-center">
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Sun</span>
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Mon</span>
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Tue</span>
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Wed</span>
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Thu</span>
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Fri</span>
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Sat</span>
+</div>
+<!-- Calendar Grid -->
+<div class="calendar-grid">
+<!-- Row 1 -->
+<div class="calendar-cell p-1 text-slate-300 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/20">28</div>
+<div class="calendar-cell p-1 text-slate-300 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/20">29</div>
+<div class="calendar-cell p-1 text-slate-300 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/20">30</div>
+<div class="calendar-cell p-1 text-slate-300 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/20">31</div>
+<div class="calendar-cell p-1 font-medium">1</div>
+<div class="calendar-cell p-1 font-medium">2</div>
+<div class="calendar-cell p-1 font-medium">3</div>
+<!-- Row 2 -->
+<div class="calendar-cell p-1 font-medium">4</div>
+<div class="calendar-cell p-1 font-medium relative">
+                5
+                <div class="mt-1 flex flex-col gap-0.5">
+<div class="px-1 py-0.5 bg-primary/10 text-primary text-[8px] font-semibold rounded-sm leading-none truncate">Product Sync</div>
+</div>
+</div>
+<div class="calendar-cell p-1 font-medium">6</div>
+<div class="calendar-cell p-1 font-medium">7</div>
+<div class="calendar-cell p-1 font-medium">8</div>
+<div class="calendar-cell p-1 font-medium">9</div>
+<div class="calendar-cell p-1 font-medium">10</div>
+<!-- Row 3 -->
+<div class="calendar-cell p-1 font-medium relative">
+                11
+                <div class="mt-1 flex flex-col gap-0.5">
+<div class="px-1 py-0.5 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[8px] font-semibold rounded-sm leading-none truncate">Launch Day</div>
+</div>
+</div>
+<div class="calendar-cell p-1 font-medium">12</div>
+<div class="calendar-cell p-1 font-medium">
+<div class="flex items-center justify-center size-5 bg-primary text-white rounded-full text-[10px]">13</div>
+<div class="mt-1 flex flex-col gap-0.5">
+<div class="px-1 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 text-[8px] font-semibold rounded-sm leading-none truncate">Review</div>
+</div>
+</div>
+<div class="calendar-cell p-1 font-medium">14</div>
+<div class="calendar-cell p-1 font-medium">15</div>
+<div class="calendar-cell p-1 font-medium">16</div>
+<div class="calendar-cell p-1 font-medium">17</div>
+<!-- Row 4 -->
+<div class="calendar-cell p-1 font-medium">18</div>
+<div class="calendar-cell p-1 font-medium">19</div>
+<div class="calendar-cell p-1 font-medium">20</div>
+<div class="calendar-cell p-1 font-medium">21</div>
+<div class="calendar-cell p-1 font-medium relative">
+                22
+                <div class="mt-1 flex flex-col gap-0.5">
+<div class="px-1 py-0.5 bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400 text-[8px] font-semibold rounded-sm leading-none truncate">Workshop</div>
+<div class="px-1 py-0.5 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 text-[8px] font-semibold rounded-sm leading-none truncate">Gym</div>
+</div>
+</div>
+<div class="calendar-cell p-1 font-medium">23</div>
+<div class="calendar-cell p-1 font-medium">24</div>
+<!-- Row 5 -->
+<div class="calendar-cell p-1 font-medium">25</div>
+<div class="calendar-cell p-1 font-medium">26</div>
+<div class="calendar-cell p-1 font-medium">27</div>
+<div class="calendar-cell p-1 font-medium">28</div>
+<div class="calendar-cell p-1 font-medium">29</div>
+<div class="calendar-cell p-1 font-medium">30</div>
+<div class="calendar-cell p-1 text-slate-300 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/20">1</div>
+</div>
+<!-- Upcoming Section (Small List) -->
+<div class="p-6">
+<h3 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">Today's Schedule</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-1 h-10 bg-primary rounded-full"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold">Weekly Standup</p>
+<p class="text-xs text-slate-500">09:00 - 10:00 AM</p>
+</div>
+<div class="flex -space-x-2">
+<img class="size-6 rounded-full border-2 border-white dark:border-background-dark object-cover" data-alt="Profile of a woman with dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhb5key3z57yW0qiGJAPvjd3bXZ35o3kXJUJPsCDnP9lhpCIKKtOxdCbX0853amrV9YV5hq2K7E7lmc2-TvlE5Pvw2si3PFqoo6pH1fMdsABfLINo9rXboebZze1NE-lB6QsYSa3fCrLzhvRyY2sNPyOxJoN6MiikfqHSEBca-SjSdmyV1qdDUPneFMcXC0pMeE4YM8Q1QH08NCDKCBwyg_sXL7defiCsYIvEpFFwyS8AOWS7SIb3sTT8MTmrfRf_4chZLevNSPM0"/>
+<img class="size-6 rounded-full border-2 border-white dark:border-background-dark object-cover" data-alt="Profile of a man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPA83KPrQmARs0d9lInXh0JVa-zE6YS4kmRMdzkRhbcpYt-M_QtQu80qghUUmdu-367QDR5qGWwaHXAqMkWURgiHZhYoa1ps0RN6fZArqBuE8XcNmMoKjIQt0o6654g3ns_B61HD16IvY-C_5wXAy0Q2UHfR-l8zyB16wDDDPOuHRPgb0OWQQcr6TVjaoJ2WBQVe-LDdHEXAys2UASU9HQBUtZmc2O-pq1q6kWoKPYFtT6aUuJ_iY3mU6CzrUV609NgQHAMgnRI2Y"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-1 h-10 bg-amber-400 rounded-full"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold">Client Presentation Review</p>
+<p class="text-xs text-slate-500">02:30 - 04:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">notifications</span>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Spacer -->
+<div class="h-24"></div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 size-14 bg-primary text-white rounded-xl shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="absolute bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-8 pb-8 pt-3 flex items-center justify-between z-10">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-medium">Calendar</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+<span class="text-[10px] font-medium">Events</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</nav>
+<!-- iOS Home Indicator -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+</div>
+</body></html>
